@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Student Result Management System</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarMount"></div>
+    <div class="main-area">
+      <div id="topbarMount"></div>
+      <main class="main-content">
+        <section class="stats-grid" id="statsGrid"></section>
+
+        <section class="quick-actions-grid" id="quickActions"></section>
+
+        <section class="dashboard-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Grade Distribution</h2>
+                <p class="card-subtitle">Counts across all graded course enrollments</p>
+              </div>
+              <span class="badge badge-dept" id="gradedCountBadge">0 records</span>
+            </div>
+            <div class="card-body">
+              <div class="chart-canvas-wrap">
+                <canvas id="gradeChart" aria-label="Grade Distribution Chart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Top Performers</h2>
+                <p class="card-subtitle">Highest cumulative CGPA</p>
+              </div>
+              <a href="results.html" class="btn btn-ghost btn-sm">View Merit List</a>
+            </div>
+            <div class="card-body no-pad">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Rank</th>
+                      <th>Student</th>
+                      <th>Dept</th>
+                      <th class="text-right">CGPA</th>
+                    </tr>
+                  </thead>
+                  <tbody id="topPerformersBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Department Overview</h2>
+              <p class="card-subtitle">Student count, average CGPA, and pass rate by department</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="resetDataBtn">Reset Demo Data</button>
+          </div>
+          <div class="card-body no-pad">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Department</th>
+                    <th class="text-center">Students</th>
+                    <th class="text-center">Courses</th>
+                    <th class="text-center">Avg CGPA</th>
+                    <th class="text-center">Pass Rate</th>
+                  </tr>
+                </thead>
+                <tbody id="deptOverviewBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

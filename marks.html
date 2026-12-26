@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marks Entry — Student Result Management System</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarMount"></div>
+    <div class="main-area">
+      <div id="topbarMount"></div>
+      <main class="main-content">
+        <section class="card">
+          <div class="card-header">
+            <div class="toolbar-filters">
+              <div class="form-group" style="min-width:260px;">
+                <label class="form-label" for="marksCourseSelect">Select Course</label>
+                <select id="marksCourseSelect" class="form-control"></select>
+              </div>
+              <div class="form-group" style="min-width:160px;">
+                <label class="form-label" for="marksSemesterSelect">Select Semester</label>
+                <select id="marksSemesterSelect" class="form-control"></select>
+              </div>
+            </div>
+            <div style="display:flex;align-items:flex-end;gap:10px;">
+              <button type="button" class="btn btn-primary" id="saveMarksBtn">Save All Marks</button>
+            </div>
+          </div>
+
+          <div class="card-body" style="padding-bottom:12px;">
+            <div class="inline-note" id="courseMetaNote">
+              Marks limits: <strong>Attendance 0–10</strong>, <strong>Assignment 0–10</strong>,
+              <strong>Midterm 0–30</strong>, <strong>Final 0–50</strong> (Total 100).
+              Grades and GPA calculate automatically as you type.
+            </div>
+          </div>
+
+          <div class="card-body no-pad">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Student</th>
+                    <th>ID</th>
+                    <th class="text-center">Attendance<br /><span style="font-weight:500;">(Max 10)</span></th>
+                    <th class="text-center">Assignment<br /><span style="font-weight:500;">(Max 10)</span></th>
+                    <th class="text-center">Midterm<br /><span style="font-weight:500;">(Max 30)</span></th>
+                    <th class="text-center">Final<br /><span style="font-weight:500;">(Max 50)</span></th>
+                    <th class="text-center">Total<br /><span style="font-weight:500;">(100)</span></th>
+                    <th class="text-center">Grade</th>
+                    <th class="text-center">GP</th>
+                  </tr>
+                </thead>
+                <tbody id="marksTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card-header" style="border-top:1px solid var(--border);border-bottom:none;">
+            <span class="text-muted" id="marksSummaryInfo">0 students listed</span>
+            <span class="text-muted" id="marksErrorBanner" style="color:var(--danger);font-weight:600;"></span>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/marks.js"></script>
+</body>
+</html>

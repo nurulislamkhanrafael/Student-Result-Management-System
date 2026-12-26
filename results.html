@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Results & Merit List — Student Result Management System</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarMount"></div>
+    <div class="main-area">
+      <div id="topbarMount"></div>
+      <main class="main-content">
+        <section class="summary-strip" id="resultsSummaryStrip"></section>
+
+        <section class="card">
+          <div class="card-header">
+            <div class="toolbar-filters">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input type="search" id="resultSearch" class="form-control" placeholder="Search student name or ID..." />
+              </div>
+              <select id="resultDeptFilter" class="form-control toolbar-select" aria-label="Filter by department">
+                <option value="all">All Departments</option>
+              </select>
+              <select id="resultSemFilter" class="form-control toolbar-select" aria-label="Filter by semester">
+                <option value="all">All Semesters (Cumulative)</option>
+              </select>
+            </div>
+            <div class="tabs" role="tablist">
+              <button type="button" class="tab-btn active" data-view="merit">Merit List</button>
+              <button type="button" class="tab-btn" data-view="all">All Students</button>
+            </div>
+          </div>
+
+          <div class="card-body no-pad">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Merit</th>
+                    <th>Student</th>
+                    <th>ID</th>
+                    <th>Dept</th>
+                    <th class="text-center">Credits</th>
+                    <th class="text-center">Semester GPA</th>
+                    <th class="text-center">CGPA</th>
+                    <th class="text-center">Status</th>
+                    <th class="text-right">Marksheet</th>
+                  </tr>
+                </thead>
+                <tbody id="resultsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Marksheet Preview Modal -->
+  <div class="modal-overlay" id="marksheetModal">
+    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="marksheetModalTitle">
+      <div class="modal-header">
+        <h3 class="modal-title" id="marksheetModalTitle">Academic Marksheet</h3>
+        <button type="button" class="btn btn-ghost btn-icon btn-sm" data-close-modal="marksheetModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="marksheetModalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="marksheetModal">Close</button>
+        <button type="button" class="btn btn-primary" id="printModalMarksheetBtn">Print Marksheet</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/results.js"></script>
+</body>
+</html>

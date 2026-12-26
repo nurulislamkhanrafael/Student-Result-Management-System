@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Students — Student Result Management System</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarMount"></div>
+    <div class="main-area">
+      <div id="topbarMount"></div>
+      <main class="main-content">
+        <section class="card">
+          <div class="card-header">
+            <div class="toolbar-filters">
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input type="search" id="studentSearch" class="form-control" placeholder="Search by name, ID or email..." />
+              </div>
+              <select id="deptFilter" class="form-control toolbar-select" aria-label="Filter by department">
+                <option value="all">All Departments</option>
+              </select>
+              <select id="semesterFilter" class="form-control toolbar-select" aria-label="Filter by semester">
+                <option value="all">All Semesters</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-primary" id="addStudentBtn">+ Add Student</button>
+          </div>
+
+          <div class="card-body no-pad">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Student</th>
+                    <th>Student ID</th>
+                    <th>Department</th>
+                    <th class="text-center">Semester</th>
+                    <th>Contact</th>
+                    <th class="text-center">CGPA</th>
+                    <th class="text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="studentsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card-header" style="border-top:1px solid var(--border);border-bottom:none;">
+            <span class="text-muted" id="studentsCount">0 students</span>
+            <span class="text-muted" style="font-size:0.78rem;">Default login password for new students: <strong class="mono">student123</strong></span>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Student Modal -->
+  <div class="modal-overlay" id="studentModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="studentModalTitle">
+      <div class="modal-header">
+        <h3 class="modal-title" id="studentModalTitle">Add Student</h3>
+        <button type="button" class="btn btn-ghost btn-icon btn-sm" data-close-modal="studentModal" aria-label="Close">✕</button>
+      </div>
+      <form id="studentForm" novalidate>
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="stuId">Student ID *</label>
+              <input type="text" id="stuId" class="form-control" placeholder="e.g. CSE-2024-007" required />
+              <span class="form-error" id="errStuId"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="stuName">Full Name *</label>
+              <input type="text" id="stuName" class="form-control" placeholder="Enter full name" required />
+              <span class="form-error" id="errStuName"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="stuDept">Department *</label>
+              <select id="stuDept" class="form-control" required></select>
+              <span class="form-error" id="errStuDept"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="stuSemester">Semester *</label>
+              <select id="stuSemester" class="form-control" required></select>
+              <span class="form-error" id="errStuSemester"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="stuEmail">Email Address *</label>
+              <input type="email" id="stuEmail" class="form-control" placeholder="name@student.apex.edu" required />
+              <span class="form-error" id="errStuEmail"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="stuPhone">Phone Number</label>
+              <input type="text" id="stuPhone" class="form-control" placeholder="017XX-XXXXXX" />
+              <span class="form-error" id="errStuPhone"></span>
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="stuBatch">Batch / Admission Year</label>
+              <input type="text" id="stuBatch" class="form-control" placeholder="2024" />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="studentModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveStudentBtn">Save Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/students.js"></script>
+</body>
+</html>
